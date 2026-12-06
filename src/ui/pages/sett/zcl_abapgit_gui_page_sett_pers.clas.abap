@@ -38,6 +38,7 @@ CLASS zcl_abapgit_gui_page_sett_pers DEFINITION
         resources              TYPE string VALUE 'resources',
         parallel_proc_disabled TYPE string VALUE 'parallel_proc_disabled',
         activate_wo_popup      TYPE string VALUE 'activate_wo_popup',
+        celebrate              TYPE string VALUE 'celebrate',
         label_colors           TYPE string VALUE 'label_colors',
         git_default_values     TYPE string VALUE 'git_default_values',
         default_git_uname      TYPE string VALUE 'default_git_uname',
@@ -182,6 +183,10 @@ CLASS zcl_abapgit_gui_page_sett_pers IMPLEMENTATION.
       iv_label         = 'Activate Objects Without Popup'
       iv_hint          = 'Activates objects automatically without showing popup'
     )->checkbox(
+      iv_name          = c_id-celebrate
+      iv_label         = 'Celebrate Commits and Pulls'
+      iv_hint          = 'Shows a short animation after a successful commit or pull'
+    )->checkbox(
       iv_name          = c_id-adt_jump_enabled
       iv_label         = 'Enable Jump to ABAP Development Tools (If Available)'
       iv_hint          = 'Recommended to check, if you are using ADT'
@@ -256,6 +261,9 @@ CLASS zcl_abapgit_gui_page_sett_pers IMPLEMENTATION.
     ro_form_data->set(
       iv_key = c_id-activate_wo_popup
       iv_val = boolc( ms_settings-activate_wo_popup = abap_true ) ) ##TYPE.
+    ro_form_data->set(
+      iv_key = c_id-celebrate
+      iv_val = boolc( ms_settings-hide_celebration = abap_false ) ) ##TYPE.
     ro_form_data->set(
       iv_key = c_id-adt_jump_enabled
       iv_val = boolc( ms_settings-adt_jump_enabled = abap_true ) ) ##TYPE.
@@ -361,6 +369,7 @@ CLASS zcl_abapgit_gui_page_sett_pers IMPLEMENTATION.
 
     " Interaction
     ms_settings-activate_wo_popup = mo_form_data->get( c_id-activate_wo_popup ).
+    ms_settings-hide_celebration = boolc( mo_form_data->get( c_id-celebrate ) <> abap_true ).
     ms_settings-adt_jump_enabled = mo_form_data->get( c_id-adt_jump_enabled ).
     ms_settings-link_hints_enabled = mo_form_data->get( c_id-link_hints_enabled ).
     ms_settings-link_hint_key = mo_form_data->get( c_id-link_hint_key ).

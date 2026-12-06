@@ -521,6 +521,8 @@ CLASS zcl_abapgit_gui_page_commit IMPLEMENTATION.
     DATA li_exit              TYPE REF TO zif_abapgit_exit.
     DATA lx_error             TYPE REF TO zcx_abapgit_exception.
     DATA lv_error             TYPE string.
+    DATA lv_run_start         TYPE i.
+    DATA lv_run_end           TYPE i.
 
     mo_form_data = mo_form_util->normalize( ii_event->form_data( ) ).
 
@@ -573,13 +575,21 @@ CLASS zcl_abapgit_gui_page_commit IMPLEMENTATION.
             mi_repo_online->create_branch( lv_new_branch_name ).
           ENDIF.
 
+          GET RUN TIME FIELD lv_run_start.
+
           zcl_abapgit_services_git=>commit(
             is_commit      = ms_commit
             ii_repo_online = mi_repo_online
             io_stage       = mo_stage ).
 
+          GET RUN TIME FIELD lv_run_end.
 
           MESSAGE 'Commit was successful' TYPE 'S'.
+
+          zcl_abapgit_gui_celebration=>commit_done(
+            ii_repo_online = mi_repo_online
+            iv_files       = mo_stage->count( )
+            iv_runtime     = lv_run_end - lv_run_start ).
 
           rs_handled-state = zcl_abapgit_gui=>c_event_state-go_back_to_bookmark.
           IF ii_event->mv_action = c_event-commit_patch.

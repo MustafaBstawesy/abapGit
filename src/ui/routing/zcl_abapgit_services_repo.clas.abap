@@ -878,14 +878,22 @@ CLASS zcl_abapgit_services_repo IMPLEMENTATION.
     DATA li_pull TYPE REF TO zif_abapgit_repo_pull.
     DATA li_log TYPE REF TO zif_abapgit_log.
     DATA lv_msg TYPE string.
+    DATA lv_run_start TYPE i.
+    DATA lv_run_end TYPE i.
 
     li_pull = zcl_abapgit_repo_factory=>get_repo_pull( ii_repo ).
 
+    GET RUN TIME FIELD lv_run_start.
     li_log = li_pull->pull( is_checks ).
+    GET RUN TIME FIELD lv_run_end.
 
     IF li_log->get_status( ) = zif_abapgit_log=>c_status-ok.
       lv_msg = |Repository { ii_repo->get_name( ) } successfully pulled for package { ii_repo->get_package( ) }|.
       MESSAGE lv_msg TYPE 'S'.
+      zcl_abapgit_gui_celebration=>pull_done(
+        ii_repo    = ii_repo
+        is_checks  = is_checks
+        iv_runtime = lv_run_end - lv_run_start ).
     ENDIF.
 
     check_for_restart( ii_repo ).

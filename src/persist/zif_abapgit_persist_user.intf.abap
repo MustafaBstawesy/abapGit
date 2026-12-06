@@ -18,6 +18,7 @@ INTERFACE zif_abapgit_persist_user
       default_git_uname      TYPE string,
       default_git_email      TYPE string,
       hide_welcome           TYPE abap_bool,
+      hide_celebration       TYPE abap_bool,
     END OF ty_s_user_settings .
   TYPES:
     BEGIN OF ty_list_settings,

@@ -1168,3 +1168,104 @@ div#footer .version {
 }
 div#footer .sponsor a,
 #debug-output { color: var(--sky-text-3); }
+
+/* SUCCESS MOMENT */
+
+div.celebration { background-color: rgba(226, 239, 255, 0.45); }
+.celebration-card {
+  border-color: var(--sky-border);
+  border-radius: 26px;
+  box-shadow: 0 30px 80px rgba(0, 60, 140, 0.25);
+}
+.celebration-check circle { stroke: url(#celebration-grad); }
+.celebration-check path { stroke: var(--sky-accent); }
+.celebration-card p { color: var(--sky-text-2); }
+.celebration-stats { color: var(--sky-text-3); }
+.celebration-stats b { color: var(--sky-text); }
+.celebration-actions code {
+  font-family: var(--sky-mono);
+  color: var(--sky-text-2);
+  background-color: var(--sky-segment);
+}
+a.celebration-main,
+a.celebration-main:visited,
+a.celebration-main:hover {
+  background: var(--sky-primary);
+  box-shadow: var(--sky-primary-shadow);
+}
+.celebration-hint { color: var(--sky-text-3); }
+
+/* LIVING SKY: the sky follows the time of day (common.js sets the class).
+   Not with variables: the theme bundle inlines the root variables */
+
+html.sky-dawn body {
+  background-image:
+    radial-gradient(circle at 10% -40px,
+      rgba(255, 178, 92, 0.75), rgba(255, 178, 92, 0) 380px),
+    linear-gradient(180deg, #FFD2B4 0px, #FFE5D5 220px, #F8EEF6 420px,
+      #F2F6FF 640px, #F7FAFF 900px);
+}
+html.sky-day body {
+  background-image:
+    radial-gradient(circle at 78% -60px,
+      rgba(255, 255, 236, 0.95), rgba(255, 255, 255, 0) 360px),
+    linear-gradient(180deg, #ADD3FF 0px, #CFE5FF 220px, #E7F1FF 420px,
+      #F3F8FF 640px, #F7FAFF 900px);
+}
+html.sky-sunset body {
+  background-image:
+    radial-gradient(circle at 88% -40px,
+      rgba(255, 128, 96, 0.7), rgba(255, 128, 96, 0) 380px),
+    linear-gradient(180deg, #FFBFA6 0px, #F9CDE0 220px, #E9DEFF 420px,
+      #F2F1FF 640px, #F7FAFF 900px);
+}
+
+/* Soft clouds drift slowly behind the page, one tile of clouds repeats */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat-x;
+}
+body::before {
+  width: calc(100% + 1400px);
+  height: 300px;
+  opacity: 0.85;
+  background-image:
+    radial-gradient(ellipse 120px 26px at 230px 92px, #FFF 55%, rgba(255, 255, 255, 0)),
+    radial-gradient(ellipse 52px 30px at 196px 74px, #FFF 50%, rgba(255, 255, 255, 0)),
+    radial-gradient(ellipse 62px 38px at 258px 66px, #FFF 50%, rgba(255, 255, 255, 0)),
+    radial-gradient(ellipse 150px 30px at 960px 186px, #FFF 55%, rgba(255, 255, 255, 0)),
+    radial-gradient(ellipse 66px 36px at 918px 164px, #FFF 50%, rgba(255, 255, 255, 0)),
+    radial-gradient(ellipse 80px 46px at 996px 154px, #FFF 50%, rgba(255, 255, 255, 0));
+  background-size: 1400px 300px;
+  animation: sky-drift 160s linear infinite;
+}
+body::after {
+  width: calc(100% + 1100px);
+  height: 260px;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(ellipse 90px 18px at 600px 44px, #FFF 55%, rgba(255, 255, 255, 0)),
+    radial-gradient(ellipse 44px 24px at 580px 30px, #FFF 50%, rgba(255, 255, 255, 0)),
+    radial-gradient(ellipse 100px 20px at 120px 226px, #FFF 55%, rgba(255, 255, 255, 0)),
+    radial-gradient(ellipse 48px 26px at 140px 210px, #FFF 50%, rgba(255, 255, 255, 0));
+  background-size: 1100px 260px;
+  animation: sky-drift-far 240s linear infinite;
+}
+@keyframes sky-drift {
+  from { transform: translateX(-1400px); }
+  to { transform: translateX(0); }
+}
+@keyframes sky-drift-far {
+  from { transform: translateX(-1100px); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after { animation: none; }
+}

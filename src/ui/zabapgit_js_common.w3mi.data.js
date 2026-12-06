@@ -17,6 +17,10 @@
 /* exported setEnvironment
    -- zcl_abapgit_gui_page->render_environment */
 
+/* exported startCelebration
+   -- zcl_abapgit_gui_page->zif_abapgit_gui_renderable~render,
+      after the overlay of zcl_abapgit_gui_celebration */
+
 /* exported toggleBrowserControlWarning, displayBrowserControlFooter,
             redirectBrowserBackToSapEvent, addHotkey
    -- zcl_abapgit_gui_page->scripts */
@@ -3943,3 +3947,94 @@ function registerSourceViewerShortcuts() {
 }
 
 registerSourceViewerShortcuts();
+
+/**********************************************************
+ * Success Moment: a short celebration after a commit or a pull
+ **********************************************************/
+
+// The page renders the overlay (zcl_abapgit_gui_celebration) and calls this
+function startCelebration() {
+  var overlay = document.getElementById("celebration");
+  if (!overlay) return;
+
+  var closed = false;
+  var timer;
+
+  function close() {
+    if (closed) return;
+    closed = true;
+    clearTimeout(timer);
+    overlay.className += " closing";
+    setTimeout(function() {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    }, 400);
+  }
+
+  // A click anywhere closes it, the link to the commit still opens
+  overlay.addEventListener("click", close);
+  timer = setTimeout(close, 6500);
+
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var counters = overlay.querySelectorAll("[data-count]");
+  for (var i = 0; i < counters.length; i++) {
+    celebrationCountUp(counters[i], parseInt(counters[i].getAttribute("data-count"), 10));
+  }
+  setTimeout(function() { celebrationConfetti(overlay) }, 700);
+}
+
+function celebrationCountUp(element, target) {
+  if (!(target > 1) || !window.requestAnimationFrame) return;
+
+  var start;
+  function step(time) {
+    if (start === undefined) start = time;
+    var progress = Math.min((time - start) / 900, 1);
+    element.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+    if (progress < 1) window.requestAnimationFrame(step);
+  }
+
+  element.textContent = "0";
+  setTimeout(function() { window.requestAnimationFrame(step) }, 1000);
+}
+
+// Two confetti cannons, in the bottom corners
+function celebrationConfetti(overlay) {
+  var layer = document.createElement("div");
+  layer.className = "celebration-confetti";
+  overlay.appendChild(layer);
+
+  var colors = ["#0070F2", "#00A6E0", "#7B5CFF", "#F5A300", "#1AB27A", "#FF6B8A"];
+  var width = layer.clientWidth;
+  var height = layer.clientHeight;
+  var piece;
+  var left;
+
+  for (var i = 0; i < 110; i++) {
+    piece = document.createElement("i");
+    left = i % 2 === 0;
+    piece.style.left = left ? "3%" : "97%";
+    piece.style.setProperty("--x", Math.round((0.18 + Math.random() * 0.42) * width * (left ? 1 : -1)) + "px");
+    piece.style.setProperty("--y", Math.round(-(0.45 + Math.random() * 0.5) * height) + "px");
+    piece.style.setProperty("--r", Math.round(Math.random() * 900 - 450) + "deg");
+    piece.style.backgroundColor = colors[i % colors.length];
+    piece.style.animationDelay = Math.round(Math.random() * 260) + "ms";
+    if (i % 3 === 0) piece.className = "dot";
+    layer.appendChild(piece);
+  }
+}
+
+/**********************************************************
+ * Living Sky: the Sky theme follows the time of day
+ **********************************************************/
+
+// Morning sunrise, blue day, evening sunset; only the Sky theme styles these classes
+function getSkyPhase(hour) {
+  if (hour < 11) return "sky-dawn";
+  if (hour < 17) return "sky-day";
+  return "sky-sunset";
+}
+
+if (typeof document !== "undefined" && document.documentElement) {
+  document.documentElement.className += " " + getSkyPhase(new Date().getHours());
+}

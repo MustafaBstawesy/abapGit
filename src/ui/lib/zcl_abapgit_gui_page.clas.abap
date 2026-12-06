@@ -562,8 +562,9 @@ CLASS zcl_abapgit_gui_page IMPLEMENTATION.
   METHOD zif_abapgit_gui_renderable~render.
 
     DATA:
-      li_script TYPE REF TO zif_abapgit_html,
-      lo_timer  TYPE REF TO zcl_abapgit_timer.
+      li_script      TYPE REF TO zif_abapgit_html,
+      lo_timer       TYPE REF TO zcl_abapgit_timer,
+      lv_celebration TYPE string.
 
     register_handlers( ).
 
@@ -613,11 +614,20 @@ CLASS zcl_abapgit_gui_page IMPLEMENTATION.
 
     ri_html->add( '</div>' ).
 
+    " Success moment after a commit or pull, shown once on the next page
+    lv_celebration = zcl_abapgit_gui_celebration=>render( ).
+    IF lv_celebration IS NOT INITIAL.
+      ri_html->add( lv_celebration ).
+    ENDIF.
+
     li_script = scripts( ).
 
     IF li_script IS BOUND AND li_script->is_empty( ) = abap_false.
       ri_html->add( '<script>' ).
       ri_html->add( li_script ).
+      IF lv_celebration IS NOT INITIAL.
+        ri_html->add( 'startCelebration();' ).
+      ENDIF.
       ri_html->add( 'confirmInitialized();' ).
       ri_html->add( '</script>' ).
     ENDIF.
