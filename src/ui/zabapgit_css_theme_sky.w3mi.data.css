@@ -1269,3 +1269,35 @@ body::after {
   body::before,
   body::after { animation: none; }
 }
+
+/* IE ENGINE (the IE browser control of SAP GUI): no flex gap, so margins;
+   no gradient text, so the name keeps the accent color. It paints in software,
+   where soft shadows, glows and clouds made every page slow: the sky keeps its
+   colors there, the extras go */
+
+html.ie-engine div#header > * { margin-right: 10px; }
+html.ie-engine .repo-overview-toolbar > * { margin-right: 14px; }
+html.ie-engine div#header > *:last-child,
+html.ie-engine .repo-overview-toolbar > *:last-child { margin-right: 0; }
+html.ie-engine .welcome-name { color: var(--sky-accent); }
+html.ie-engine body {
+  background-attachment: scroll;
+  background-repeat: no-repeat;
+}
+html.ie-engine * { box-shadow: none !important; }
+html.ie-engine body::before,
+html.ie-engine body::after,
+html.ie-engine div.welcome::before,
+html.ie-engine div.welcome::after { display: none; }
+html.ie-engine.sky-dawn body {
+  background-image: linear-gradient(180deg, #FFD2B4 0px, #FFE5D5 220px, #F8EEF6 420px,
+    #F2F6FF 640px, #F7FAFF 900px);
+}
+html.ie-engine.sky-day body {
+  background-image: linear-gradient(180deg, #ADD3FF 0px, #CFE5FF 220px, #E7F1FF 420px,
+    #F3F8FF 640px, #F7FAFF 900px);
+}
+html.ie-engine.sky-sunset body {
+  background-image: linear-gradient(180deg, #FFBFA6 0px, #F9CDE0 220px, #E9DEFF 420px,
+    #F2F1FF 640px, #F7FAFF 900px);
+}

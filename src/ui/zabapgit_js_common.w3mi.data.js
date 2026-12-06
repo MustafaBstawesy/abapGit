@@ -3980,7 +3980,10 @@ function startCelebration() {
   for (var i = 0; i < counters.length; i++) {
     celebrationCountUp(counters[i], parseInt(counters[i].getAttribute("data-count"), 10));
   }
-  setTimeout(function() { celebrationConfetti(overlay) }, 700);
+  // The confetti flies on CSS variables, which the IE control does not know
+  if (!gEnv.isInternetExplorer) {
+    setTimeout(function() { celebrationConfetti(overlay) }, 700);
+  }
 }
 
 function celebrationCountUp(element, target) {
@@ -4028,7 +4031,8 @@ function celebrationConfetti(overlay) {
  * Living Sky: the Sky theme follows the time of day
  **********************************************************/
 
-// Morning sunrise, blue day, evening sunset; only the Sky theme styles these classes
+// Morning sunrise, blue day, evening sunset; only the Sky theme styles these classes.
+// ie-engine lets the stylesheets make up for what the IE control lacks (flex gap)
 function getSkyPhase(hour) {
   if (hour < 11) return "sky-dawn";
   if (hour < 17) return "sky-day";
@@ -4036,5 +4040,6 @@ function getSkyPhase(hour) {
 }
 
 if (typeof document !== "undefined" && document.documentElement) {
-  document.documentElement.className += " " + getSkyPhase(new Date().getHours());
+  document.documentElement.className += " " + getSkyPhase(new Date().getHours()) +
+    (gEnv.isInternetExplorer ? " ie-engine" : "");
 }
