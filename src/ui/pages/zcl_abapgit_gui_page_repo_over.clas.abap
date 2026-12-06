@@ -1118,6 +1118,9 @@ CLASS zcl_abapgit_gui_page_repo_over IMPLEMENTATION.
       iv_txt = zcl_abapgit_gui_buttons=>new_offline( )
       iv_act = zif_abapgit_definitions=>c_action-repo_newoffline
     )->add(
+      iv_txt = zcl_abapgit_gui_buttons=>guide( )
+      iv_act = zif_abapgit_definitions=>c_action-go_guide
+    )->add(
       iv_txt = zcl_abapgit_gui_buttons=>settings( )
       io_sub = zcl_abapgit_gui_menus=>settings( )
     )->add(

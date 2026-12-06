@@ -16,6 +16,7 @@ CLASS zcl_abapgit_settings DEFINITION
         default         TYPE string VALUE 'default',
         dark            TYPE string VALUE 'dark',
         belize          TYPE string VALUE 'belize',
+        sky             TYPE string VALUE 'sky',
         synced_with_gui TYPE string VALUE 'synced_with_gui',
       END OF c_ui_theme .
 
@@ -471,6 +472,7 @@ CLASS zcl_abapgit_settings IMPLEMENTATION.
     IF ms_user_settings-ui_theme <> c_ui_theme-default
         AND ms_user_settings-ui_theme <> c_ui_theme-dark
         AND ms_user_settings-ui_theme <> c_ui_theme-belize
+        AND ms_user_settings-ui_theme <> c_ui_theme-sky
         AND ms_user_settings-ui_theme <> c_ui_theme-synced_with_gui.
       ms_user_settings-ui_theme = c_ui_theme-default. " Reset to default
     ENDIF.

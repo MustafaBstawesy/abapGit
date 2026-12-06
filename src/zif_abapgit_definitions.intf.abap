@@ -308,6 +308,7 @@ INTERFACE zif_abapgit_definitions
       go_stage_me                   TYPE string VALUE 'go_stage_me',
       go_stage_transport            TYPE string VALUE 'go_stage_transport',
       go_tutorial                   TYPE string VALUE 'go_tutorial',
+      go_guide                      TYPE string VALUE 'go_guide',
       goto_message                  TYPE string VALUE 'goto_message',
       goto_source                   TYPE string VALUE 'goto_source',
       homepage                      TYPE string VALUE 'homepage',

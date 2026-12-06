@@ -135,6 +135,9 @@ CLASS zcl_abapgit_gui_menus IMPLEMENTATION.
     ro_menu = zcl_abapgit_html_toolbar=>create( 'toolbar-help' ).
 
     ro_menu->add(
+      iv_txt = 'Quick Guide'
+      iv_act = zif_abapgit_definitions=>c_action-go_guide
+    )->add(
       iv_txt = 'Tutorial'
       iv_act = zif_abapgit_definitions=>c_action-go_tutorial
     )->add(

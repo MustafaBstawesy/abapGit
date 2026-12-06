@@ -223,6 +223,8 @@ CLASS zcl_abapgit_gui_page IMPLEMENTATION.
         ii_html->add( '<link rel="stylesheet" type="text/css" href="css/theme-dark.css">' ).
       WHEN zcl_abapgit_settings=>c_ui_theme-belize.
         ii_html->add( '<link rel="stylesheet" type="text/css" href="css/theme-belize-blue.css">' ).
+      WHEN zcl_abapgit_settings=>c_ui_theme-sky.
+        ii_html->add( '<link rel="stylesheet" type="text/css" href="css/theme-sky.css">' ).
     ENDCASE.
 
     " Page stylesheets

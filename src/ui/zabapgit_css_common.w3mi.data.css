@@ -1881,3 +1881,157 @@ div.wu table th[data-gid="where"] {
 @keyframes webgui-busy-message {
   to { opacity: 1; }
 }
+
+/* QUICK GUIDE */
+
+div.guide {
+  padding: 1.5em 2em 2em;
+  background-color: var(--theme-container-background-color);
+}
+.guide-hero { margin-bottom: 1.5em; }
+.guide-kicker {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--theme-link-color);
+}
+.guide-hero h1 {
+  margin: 0.15em 0 0.2em;
+  font-size: 26px;
+}
+.guide-hero p {
+  margin: 0;
+  color: var(--theme-greyscale-dark);
+}
+ol.guide-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li.guide-step {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  padding: 1em 0;
+  border-top: 1px solid var(--theme-table-border-color);
+}
+li.guide-step:first-child { border-top: none; }
+.guide-num {
+  flex: 0 0 36px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 50%;
+  text-align: center;
+  font-weight: bold;
+  color: #fff;
+  background-color: var(--theme-link-color);
+}
+.guide-text { flex: 1 1 auto; }
+.guide-text h2 {
+  margin: 0 0 0.2em;
+  font-size: 16px;
+}
+.guide-text p { margin: 0; }
+.guide-text p.guide-hint {
+  margin-top: 0.3em;
+  font-size: 90%;
+  color: var(--theme-greyscale-dark);
+}
+
+/* mini screens: neutral greys that work on light and dark themes */
+.guide-screen {
+  flex: 0 0 320px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: rgba(128, 128, 128, 0.06);
+  font-size: 11px;
+}
+.gs-bar {
+  padding: 5px 8px;
+  background-color: rgba(128, 128, 128, 0.12);
+}
+.gs-bar i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background-color: rgba(128, 128, 128, 0.35);
+}
+.gs-body { padding: 10px 12px; }
+.gs-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.gs-row:last-child { margin-bottom: 0; }
+.gs-right { justify-content: flex-end; }
+.gs-btn {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: rgba(128, 128, 128, 0.14);
+  white-space: nowrap;
+}
+.gs-tag {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--theme-fixed-font);
+  font-size: 10px;
+  background-color: rgba(128, 128, 128, 0.14);
+}
+.gs-line {
+  height: 7px;
+  border-radius: 4px;
+  background-color: rgba(128, 128, 128, 0.22);
+}
+.gs-fill { flex: 1 1 auto; }
+.gs-w30 { width: 30%; }
+.gs-w50 { width: 50%; }
+.gs-w70 { width: 70%; }
+.gs-box {
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+}
+.gs-hot {
+  color: #fff;
+  background-color: var(--theme-link-color);
+  animation: guide-pulse 1.8s ease-out infinite;
+}
+@keyframes guide-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 112, 242, 0.45); }
+  70%  { box-shadow: 0 0 0 7px rgba(0, 112, 242, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 112, 242, 0); }
+}
+.guide-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin-top: 1.2em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--theme-table-border-color);
+}
+.guide-footer .guide-tip {
+  flex: 1 1 auto;
+  color: var(--theme-greyscale-dark);
+}
+.guide-footer kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--theme-table-border-color);
+  border-radius: 4px;
+  font-family: var(--theme-fixed-font);
+}
+a.guide-cta {
+  padding: 7px 16px;
+  border: 1px solid var(--theme-table-border-color);
+  border-radius: 999px;
+}
+a.guide-cta.main {
+  color: #fff;
+  border-color: transparent;
+  background-color: var(--theme-link-color);
+}

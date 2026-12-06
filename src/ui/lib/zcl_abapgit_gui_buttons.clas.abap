@@ -20,6 +20,9 @@ CLASS zcl_abapgit_gui_buttons DEFINITION
     CLASS-METHODS help
       RETURNING VALUE(rv_html_string) TYPE string.
 
+    CLASS-METHODS guide
+      RETURNING VALUE(rv_html_string) TYPE string.
+
     CLASS-METHODS repo_list
       RETURNING VALUE(rv_html_string) TYPE string.
 
@@ -57,6 +60,11 @@ CLASS zcl_abapgit_gui_buttons IMPLEMENTATION.
 
   METHOD flow.
     rv_html_string = zcl_abapgit_html=>icon( 'flow' ) && ' Flow'.
+  ENDMETHOD.
+
+
+  METHOD guide.
+    rv_html_string = zcl_abapgit_html=>icon( 'circle-play-regular' ) && ' Quick Guide'.
   ENDMETHOD.
 
 

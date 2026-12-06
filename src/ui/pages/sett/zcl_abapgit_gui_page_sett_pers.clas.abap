@@ -140,6 +140,9 @@ CLASS zcl_abapgit_gui_page_sett_pers IMPLEMENTATION.
       iv_label         = 'Belize'
       iv_value         = zcl_abapgit_settings=>c_ui_theme-belize
     )->option(
+      iv_label         = 'Sky'
+      iv_value         = zcl_abapgit_settings=>c_ui_theme-sky
+    )->option(
       iv_label         = 'Synced with SAP GUI'
       iv_value         = zcl_abapgit_settings=>c_ui_theme-synced_with_gui
     )->radio(
