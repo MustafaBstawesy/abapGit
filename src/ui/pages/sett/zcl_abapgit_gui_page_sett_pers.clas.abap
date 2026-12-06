@@ -25,6 +25,7 @@ CLASS zcl_abapgit_gui_page_sett_pers DEFINITION
       BEGIN OF c_id,
         startup                TYPE string VALUE 'startup',
         show_default_repo      TYPE string VALUE 'show_default_repo',
+        show_welcome           TYPE string VALUE 'show_welcome',
         ui                     TYPE string VALUE 'ui',
         ui_theme               TYPE string VALUE 'ui_theme',
         icon_scaling           TYPE string VALUE 'icon_scaling',
@@ -123,6 +124,10 @@ CLASS zcl_abapgit_gui_page_sett_pers IMPLEMENTATION.
       iv_name          = c_id-show_default_repo
       iv_label         = 'Show Last Opened Repository'
       iv_hint          = 'Recommended to check, if you are using ADT'
+    )->checkbox(
+      iv_name          = c_id-show_welcome
+      iv_label         = 'Show Welcome Screen'
+      iv_hint          = 'Opens a welcome page when abapGit starts'
     )->start_group(
       iv_name          = c_id-ui
       iv_label         = 'User Interface'
@@ -229,6 +234,9 @@ CLASS zcl_abapgit_gui_page_sett_pers IMPLEMENTATION.
     ro_form_data->set(
       iv_key = c_id-show_default_repo
       iv_val = boolc( ms_settings-show_default_repo = abap_true ) ) ##TYPE.
+    ro_form_data->set(
+      iv_key = c_id-show_welcome
+      iv_val = boolc( ms_settings-hide_welcome = abap_false ) ) ##TYPE.
 
     " UI
     ro_form_data->set(
@@ -343,6 +351,7 @@ CLASS zcl_abapgit_gui_page_sett_pers IMPLEMENTATION.
 
     " Startup
     ms_settings-show_default_repo = mo_form_data->get( c_id-show_default_repo ).
+    ms_settings-hide_welcome = boolc( mo_form_data->get( c_id-show_welcome ) <> abap_true ).
 
     " UI
     ms_settings-ui_theme = mo_form_data->get( c_id-ui_theme ).

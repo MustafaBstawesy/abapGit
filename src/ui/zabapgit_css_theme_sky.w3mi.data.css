@@ -269,7 +269,8 @@ div.debug_container,
 div.db-list,
 div.db-entry,
 div.default-table-container,
-div.guide {
+div.guide,
+div.welcome {
   background-color: var(--sky-surface);
   border: 1px solid var(--sky-border);
   border-radius: var(--sky-radius);
@@ -1051,6 +1052,98 @@ a.guide-cta {
   font-weight: 500;
 }
 a.guide-cta.main { border-color: transparent; box-shadow: var(--sky-primary-shadow); }
+
+/* SUMMARY CHIPS */
+
+.sum-chip,
+a.sum-chip,
+a.sum-chip:visited {
+  font-weight: 500;
+  color: var(--sky-text-2);
+  background-color: var(--sky-segment);
+}
+.sum-chip.sync { color: var(--sky-positive); background-color: var(--sky-positive-soft); }
+a.sum-chip.local,
+a.sum-chip.local:visited {
+  color: var(--sky-accent-strong);
+  background-color: var(--sky-accent-soft);
+}
+a.sum-chip.remote,
+a.sum-chip.remote:visited {
+  color: var(--sky-critical);
+  background-color: var(--sky-critical-soft);
+}
+a.sum-chip.both,
+a.sum-chip.both:visited { color: var(--sky-negative); background-color: var(--sky-negative-soft); }
+
+/* WELCOME SCREEN */
+
+div.welcome {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 34px 26px;
+}
+div.welcome::before,
+div.welcome::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+div.welcome::before {
+  top: -140px;
+  right: -90px;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(0, 166, 224, 0.22), rgba(0, 166, 224, 0) 65%);
+  animation: welcome-float 9s ease-in-out infinite alternate;
+}
+div.welcome::after {
+  top: 40px;
+  right: 260px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(123, 92, 255, 0.13), rgba(123, 92, 255, 0) 65%);
+  animation: welcome-float 11s ease-in-out -4s infinite alternate-reverse;
+}
+div.welcome > div { position: relative; z-index: 1; }
+.welcome-kicker { color: var(--sky-accent); }
+h1.welcome-title { font-size: 40px; color: var(--sky-text); }
+.welcome-title::after { background-color: var(--sky-accent); }
+p.welcome-sub { color: var(--sky-text-2); }
+a.welcome-tile,
+a.welcome-tile:visited {
+  border-color: var(--sky-border);
+  border-radius: 16px;
+  color: var(--sky-text);
+  background-color: var(--sky-surface);
+  box-shadow: 0 6px 18px rgba(0, 90, 200, 0.06);
+}
+a.welcome-tile:hover { border-color: #BFD8F6; box-shadow: var(--sky-shadow-sm); }
+.wt-icon { color: var(--sky-accent); background-color: var(--sky-accent-soft); }
+a.welcome-tile.main .wt-icon {
+  color: var(--sky-on-accent);
+  background: var(--sky-primary);
+  box-shadow: var(--sky-primary-shadow);
+}
+.wt-text,
+.wf-pkg { color: var(--sky-text-3); }
+.welcome-favs h2 { color: var(--sky-text-3); }
+a.welcome-fav,
+a.welcome-fav:visited {
+  border-color: var(--sky-border);
+  color: var(--sky-text);
+  background-color: var(--sky-surface);
+}
+a.welcome-fav:hover { background-color: var(--sky-hover); }
+a.welcome-fav i.icon { color: var(--sky-star); }
+.welcome-foot { border-top-color: var(--sky-border-soft); color: var(--sky-text-3); }
+a.welcome-hide { color: var(--sky-accent); }
+
+@keyframes welcome-float {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-40px, 30px) scale(1.12); }
+}
 
 /* REPO LABELS */
 

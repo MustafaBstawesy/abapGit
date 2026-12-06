@@ -4,6 +4,14 @@ CLASS zcl_abapgit_repo_content_list DEFINITION
   CREATE PUBLIC .
 
   PUBLIC SECTION.
+    TYPES:
+      BEGIN OF ty_summary,
+        objects TYPE i,
+        local   TYPE i,
+        remote  TYPE i,
+        both    TYPE i,
+      END OF ty_summary.
+
     METHODS constructor
       IMPORTING ii_repo TYPE REF TO zif_abapgit_repo.
 
@@ -17,6 +25,9 @@ CLASS zcl_abapgit_repo_content_list DEFINITION
 
     METHODS get_log
       RETURNING VALUE(ri_log) TYPE REF TO zif_abapgit_log.
+
+    METHODS get_summary
+      RETURNING VALUE(rs_summary) TYPE ty_summary.
   PROTECTED SECTION.
   PRIVATE SECTION.
     CONSTANTS: BEGIN OF c_sortkey,
@@ -28,8 +39,12 @@ CLASS zcl_abapgit_repo_content_list DEFINITION
                  inactive   TYPE i VALUE 4,
                END OF c_sortkey.
 
-    DATA: mi_repo TYPE REF TO zif_abapgit_repo,
-          mi_log  TYPE REF TO zif_abapgit_log.
+    DATA: mi_repo    TYPE REF TO zif_abapgit_repo,
+          mi_log     TYPE REF TO zif_abapgit_log,
+          ms_summary TYPE ty_summary.
+
+    METHODS calculate_summary
+      IMPORTING it_repo_items TYPE zif_abapgit_definitions=>ty_repo_item_tt.
 
     METHODS build_repo_items
       RETURNING VALUE(rt_repo_items) TYPE zif_abapgit_definitions=>ty_repo_item_tt
@@ -181,6 +196,26 @@ CLASS zcl_abapgit_repo_content_list IMPLEMENTATION.
   ENDMETHOD.
 
 
+  METHOD calculate_summary.
+
+    FIELD-SYMBOLS <ls_item> LIKE LINE OF it_repo_items.
+
+    LOOP AT it_repo_items ASSIGNING <ls_item>.
+      IF <ls_item>-obj_type IS NOT INITIAL.
+        ms_summary-objects = ms_summary-objects + 1.
+      ENDIF.
+      IF <ls_item>-lstate IS NOT INITIAL AND <ls_item>-rstate IS NOT INITIAL.
+        ms_summary-both = ms_summary-both + 1.
+      ELSEIF <ls_item>-lstate IS NOT INITIAL.
+        ms_summary-local = ms_summary-local + 1.
+      ELSEIF <ls_item>-rstate IS NOT INITIAL.
+        ms_summary-remote = ms_summary-remote + 1.
+      ENDIF.
+    ENDLOOP.
+
+  ENDMETHOD.
+
+
   METHOD check_repo_size.
 
     CONSTANTS lc_new_repo_size TYPE i VALUE 10.
@@ -286,11 +321,17 @@ CLASS zcl_abapgit_repo_content_list IMPLEMENTATION.
   ENDMETHOD.
 
 
+  METHOD get_summary.
+    rs_summary = ms_summary.
+  ENDMETHOD.
+
+
   METHOD list.
 
     FIELD-SYMBOLS <ls_repo_item> LIKE LINE OF rt_repo_items.
 
     mi_log->clear( ).
+    CLEAR ms_summary.
 
     rt_repo_items = build_repo_items( ).
     check_repo_size( ).
@@ -300,6 +341,9 @@ CLASS zcl_abapgit_repo_content_list IMPLEMENTATION.
       LOOP AT rt_repo_items ASSIGNING <ls_repo_item>.
         CLEAR: <ls_repo_item>-changes, <ls_repo_item>-lstate, <ls_repo_item>-rstate.
       ENDLOOP.
+    ELSE.
+      " Counts for the summary chips, taken before folders and filters are applied
+      calculate_summary( rt_repo_items ).
     ENDIF.
 
     IF iv_by_folders = abap_true.

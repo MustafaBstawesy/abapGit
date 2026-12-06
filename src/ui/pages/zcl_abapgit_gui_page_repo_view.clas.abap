@@ -56,6 +56,7 @@ CLASS zcl_abapgit_gui_page_repo_view DEFINITION
     DATA mv_key TYPE zif_abapgit_persistence=>ty_value .
     DATA mv_are_changes_recorded_in_tr TYPE abap_bool .
     DATA mo_ref_selection TYPE REF TO zcl_abapgit_gui_page_ref_sel.
+    DATA ms_summary TYPE zcl_abapgit_repo_content_list=>ty_summary.
 
     TYPES:
       BEGIN OF ty_transport_description,
@@ -221,6 +222,12 @@ CLASS zcl_abapgit_gui_page_repo_view DEFINITION
         zcx_abapgit_exception.
 
     METHODS check_connection
+      RAISING
+        zcx_abapgit_exception.
+
+    METHODS render_summary
+      RETURNING
+        VALUE(ri_html) TYPE REF TO zif_abapgit_html
       RAISING
         zcx_abapgit_exception.
 
@@ -890,6 +897,13 @@ CLASS zcl_abapgit_gui_page_repo_view IMPLEMENTATION.
     lo_toolbar = build_main_toolbar( ).
 
     ri_html->add( '<div class="paddings">' ).
+
+    IF ms_summary IS NOT INITIAL.
+      ri_html->add( '<div class="repo-summary">' ).
+      ri_html->add( render_summary( ) ).
+      ri_html->add( '</div>' ).
+    ENDIF.
+
     ri_html->add( '<table class="w100"><tr>' ).
 
     IF mv_show_folders = abap_true.
@@ -1117,6 +1131,56 @@ CLASS zcl_abapgit_gui_page_repo_view IMPLEMENTATION.
     ri_html->set_title( cl_abap_typedescr=>describe_by_object_ref( me )->get_relative_name( ) ).
     ri_html->add( zcl_abapgit_gui_chunk_lib=>render_repo_palette( zif_abapgit_definitions=>c_action-go_repo ) ).
     ri_html->add( |rememberScrollPosition("repo-view-{ mv_key }");| ).
+
+  ENDMETHOD.
+
+
+  METHOD render_summary.
+
+    DATA lv_local_act TYPE string.
+    DATA lv_local_txt TYPE string.
+    DATA lv_diff_act TYPE string.
+
+    CREATE OBJECT ri_html TYPE zcl_abapgit_html.
+
+    lv_diff_act = |{ zif_abapgit_definitions=>c_action-go_repo_diff }?key={ mv_key }|.
+    IF mi_repo->is_offline( ) = abap_true.
+      lv_local_act = lv_diff_act.
+      lv_local_txt = 'changed locally'.
+    ELSE.
+      lv_local_act = |{ zif_abapgit_definitions=>c_action-go_stage }?key={ mv_key }|.
+      lv_local_txt = 'to commit'.
+    ENDIF.
+
+    ri_html->add( |<span class="sum-chip">{ zcl_abapgit_html=>icon( 'box' ) } { ms_summary-objects } objects</span>| ).
+
+    IF ms_summary-local = 0 AND ms_summary-remote = 0 AND ms_summary-both = 0.
+      ri_html->add( |<span class="sum-chip sync">{ zcl_abapgit_html=>icon( 'check' ) } In sync</span>| ).
+    ENDIF.
+
+    IF ms_summary-local > 0.
+      ri_html->add_a(
+        iv_txt   = |{ zcl_abapgit_html=>icon( 'upload-solid' ) } { ms_summary-local } { lv_local_txt }|
+        iv_act   = lv_local_act
+        iv_class = 'sum-chip local'
+        iv_title = 'Changed in this system' ).
+    ENDIF.
+
+    IF ms_summary-remote > 0.
+      ri_html->add_a(
+        iv_txt   = |{ zcl_abapgit_html=>icon( 'download-solid' ) } { ms_summary-remote } to pull|
+        iv_act   = lv_diff_act
+        iv_class = 'sum-chip remote'
+        iv_title = 'Changed in the repository: check the diff, then pull' ).
+    ENDIF.
+
+    IF ms_summary-both > 0.
+      ri_html->add_a(
+        iv_txt   = |{ zcl_abapgit_html=>icon( 'exclamation-triangle' ) } { ms_summary-both } changed on both sides|
+        iv_act   = lv_diff_act
+        iv_class = 'sum-chip both'
+        iv_title = 'Changed here and in the repository: check the diff first' ).
+    ENDIF.
 
   ENDMETHOD.
 
@@ -1390,6 +1454,7 @@ CLASS zcl_abapgit_gui_page_repo_view IMPLEMENTATION.
 
     CREATE OBJECT mo_repo_aggregated_state.
     CLEAR mt_transport_descriptions.
+    CLEAR ms_summary.
 
     CREATE OBJECT ri_html TYPE zcl_abapgit_html.
 
@@ -1448,6 +1513,8 @@ CLASS zcl_abapgit_gui_page_repo_view IMPLEMENTATION.
                                           iv_by_folders   = mv_show_folders
                                           iv_changes_only = mv_changes_only
                                           iv_transports   = mv_are_changes_recorded_in_tr ).
+
+        ms_summary = lo_browser->get_summary( ).
 
         apply_order_by( CHANGING ct_repo_items = lt_repo_items ).
 

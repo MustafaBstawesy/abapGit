@@ -269,6 +269,9 @@ CLASS zcl_abapgit_gui_router IMPLEMENTATION.
         IF lv_last_repo_key IS NOT INITIAL.
           rs_handled-page  = zcl_abapgit_gui_page_repo_view=>create( lv_last_repo_key ).
           rs_handled-state = zcl_abapgit_gui=>c_event_state-new_page.
+        ELSEIF zcl_abapgit_gui_page_welcome=>is_active( ) = abap_true.
+          rs_handled-page  = zcl_abapgit_gui_page_welcome=>create( ).
+          rs_handled-state = zcl_abapgit_gui=>c_event_state-new_page.
         ELSE.
           rs_handled-page = main_page( ).
           rs_handled-state = zcl_abapgit_gui=>c_event_state-new_page.
